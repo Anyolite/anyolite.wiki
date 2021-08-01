@@ -4,7 +4,7 @@ Essentially, there are three common scenarion, in which Anyolite might be used:
 * Using Anyolite in your existing project
 * Using Anyolite in a project of somebody else
 
-Depending on which scenario, the integration of Anyolite might become trivial or a bit more complicated (in descending order).
+Depending on which scenario, the integration of Anyolite might become trivial or a bit more complicated (in descending order). Make sure to read these in order, since understanding the trivial scenario is helpful for understanding the more complex ones.
 
 ## Using Anyolite in a completely new project
 
