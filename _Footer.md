@@ -1,4 +1,1 @@
-Other useful links:
-
-* [Anyolite documentation](https://anyolite.github.io/anyolite)
-* [ScapoLite demo](https://github.com/Anyolite/ScapoLite)
+[Back to home](https://github.com/Anyolite/anyolite/wiki)
