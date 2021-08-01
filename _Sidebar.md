@@ -1,1 +1,1 @@
-Test
+Basic project support
