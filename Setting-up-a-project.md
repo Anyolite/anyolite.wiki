@@ -2,7 +2,7 @@ Essentially, there are three common scenarion, in which Anyolite might be used:
 
 * Using Anyolite in a completely new project
 * Using Anyolite in your existing project
-* Using Anyolite in a project of somebody else
+* Using Anyolite in somebody else's project
 
 Depending on which scenario, the integration of Anyolite might become trivial or a bit more complicated (in descending order). Make sure to read these in order, since understanding the trivial scenario is helpful for understanding the more complex ones.
 
@@ -54,4 +54,4 @@ The way you handle scripts is up to you. Usually, you want to either execute a s
 
 ## Using Anyolite in your existing project
 
-## Using Anyolite in a project of somebody else
+## Using Anyolite in somebody else's project
