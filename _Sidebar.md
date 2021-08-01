@@ -16,3 +16,8 @@ Modifications of Anyolite:
 * [Changing build configurations](https://github.com/Anyolite/anyolite/wiki/Changing-build-configurations)
 * [Using Ruby instead of mruby](https://github.com/Anyolite/anyolite/wiki/Using-Ruby-instead-of-mruby)
 * [Hacking Anyolite](https://github.com/Anyolite/anyolite/wiki/Hacking-Anyolite)
+
+Other useful links:
+
+* [Anyolite documentation](https://anyolite.github.io/anyolite)
+* [ScapoLite demo](https://github.com/Anyolite/ScapoLite)
