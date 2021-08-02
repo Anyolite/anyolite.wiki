@@ -54,4 +54,48 @@ The way you handle scripts is up to you. Usually, you want to either execute a s
 
 ## Using Anyolite in your existing project
 
-## Using Anyolite in somebody else's project
+This section assumes that you have an existing project you want to integrate Anyolite into and you have no problem with modifying your code. If you want to avoid any modification to your old code, you might want to read the following section as well.
+
+First, you should think about where in the code you want to open the interpreter block, where you want to call scripts and what modules and classes you want to expose to these.
+
+Calling `Anyolite.wrap` with all modules will probably not work immediately, so make sure to modify all your code according to the Anyolite code guidelines. If the number of warnings and errors is too overwhelming, try to avoid wrapping all modules all at once and try wrapping them one at a time. Writing the compiler output to a log file can also help.
+
+There are various annotations you can use to modify the way Anyolite wraps functions and classes, so usually there is rarely a reason to change a function completely. If your code already is used in many other projects, changing its core behavior might break these, so it is generally a better idea to add helper functions for scripting. For example, take this class and method:
+```crystal
+class Storage
+  @container : Hash(Symbol, String)
+
+  # Constructors and other functions...
+
+  def get_by_symbol(sym : Symbol)
+    if @container[sym]?
+      @container[sym]
+    else
+      raise "Invalid symbol: #{sym}"
+    end
+  end
+end
+```
+Due to the symbol argument, this can not be wrapped directly to Ruby. A possible workaround would be:
+```crystal
+@[Anyolite::ExcludeInstanceMethod("get_by_symbol")
+class Storage
+
+  # ...
+
+  def helper_for_get_by_symbol(str : String)
+    found_key = nil
+    @container.each_key {|key| found_key = key if key.to_s == str}
+    if found_key
+      get_by_symbol(found_key)
+    else
+      Anyolite.raise_key_error("Invalid key: #{str}")
+    end
+  end
+end
+```
+Note that this does only work with symbols actually contained inside `@container`. Adding new symbols could be implemented with a symbol table (if all symbols are known at compiletime), but for optimal interoperability, using strings is much more flexible (see code guidelines).
+
+However, if it is no problem to change your core codebase, reworking it to support Anyolite comfortably is usually the easiest solution (and spares you from using a large set of annotations).
+
+## Using Anyolite with somebody else's project
