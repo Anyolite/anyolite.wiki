@@ -99,3 +99,30 @@ Note that this does only work with symbols actually contained inside `@container
 However, if it is no problem to change your core codebase, reworking it to support Anyolite comfortably is usually the easiest solution (and spares you from using a large set of annotations).
 
 ## Using Anyolite with somebody else's project
+
+If you want to bind a Crystal module into a Ruby interpreter without changing it, Anyolite provides a set of annotations and options to help you. Take the following (completely useless) class as an example:
+```crystal
+class TextScrambler
+  @scramble_text : String
+
+  def initialize(scramble_text)
+    @scramble_text = scramble_text
+  end
+
+  def scramble(this_text, number = 1)
+    result = ""
+    this_text.chars.each {|c| result = result + c + @scramble_text * number}
+    result
+  end
+end
+```
+Most prominently, the function arguments have no type restriction. For binding these to Ruby, Anyolite needs to know the types at compiletime, though. Since you are not able to change this class, and want to avoid rewriting it, you can reopen it and use annotations (see code guidelines for more explanations and options):
+```crystal
+@[Anyolite::SpecializeInstanceMethod("initialize", [scramble_text], [scramble_text : String])
+@[Anyolite::SpecializeInstanceMethod("scramble", [this_text, number = 4], [this_text : String, number : UInt32 = 1])
+class TextScrambler
+end
+```
+This way, Anyolite knows how to cast the function arguments properly. Do not worry if you specify the argument types wrong, since the Crystal compiler will let you know if Anyolite would perform an illegal cast.
+
+Performing these specializations for a large codebase might seem tedious, but Anyolite still saves much of your time by performing most of the internal conversions between Ruby and Crystal. Usually, a large portion of the functions (and other things like structs or enums) can still be wrapped without modification, so make sure to inspect the code before, so you can estimate how much time you might need.
