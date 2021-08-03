@@ -74,6 +74,35 @@ It is possible that future versions of Anyolite will do a better job of determin
 
 ### Generic types
 
+Generic types are possible to bind with Anyolite, but not out of the box. You need to specify each single specified generic type at compiletime. For example:
+```crystal
+module MyModule
+  struct Vector(T)
+    @x : T
+    @y : T
+    def initialize(@x : T, @y : T)
+    end
+  end
+end
+```
+Then, there are two thing to do: Anyolite needs to know that `Vector` is a generic struct with the generic type `T`. Secondly, Anyolite needs to be informed of each used generic type. If we want to have vectors of `Float32`, `Int32` and `String`, the following code will give Anyolite all needed information:
+```crystal
+module MyModule
+  @[Anyolite::SpecifyGenericTypes([T])]
+  struct Vector(T)
+    @x : T
+    @y : T
+    def initialize(@x : T, @y : T)
+    end
+  end
+
+  alias VectorFloat32 = Vector(Float32)
+  alias VectorInt32 = Vector(Int32)
+  alias VectorString = Vector(String)
+end
+```
+The obvious tradeoff here is that an alias needs to be created for each specified generic type, but these can be added to existing modules without problems. Each specified generic type will then represent a single class in Ruby with all methods.
+
 ## Workarounds
 
 ### Argument specification
