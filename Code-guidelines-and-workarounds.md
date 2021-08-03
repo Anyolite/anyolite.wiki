@@ -196,6 +196,8 @@ end
 ```
 It can also be done with constants (using `Anyolite::RenameConstant` and `Anyolite::ExcludeConstant` on the class) and operator functions in the same way.
 
+If you want to rename a class or module, the annotations `Anyolite::RenameClass` and `Anyolite::RenameModule` can be used similarly to `Anyolite::RenameConstant`, while `Anyolite::ExcludeConstant` works on classed and modules per default.
+
 ### Dealing with overloaded functions
 
 ### Handling illegal return types
