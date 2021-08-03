@@ -171,9 +171,30 @@ as an example. The annotation will prevent the `width` and `height` arguments fr
 
 Finally, it is also possible to add the keyword behavior as default to operator methods, using the `Anyolite::ForceKeywordArg` annotations.
 
-### Exclusions
+### Renaming and exclusions
 
-### Renaming
+Sometimes, it is necessary to rename a function or remove it altogether from the wrapping routines. The following (totall realistic) example shows how to do this:
+```crystal
+@[Anyolite::ExcludeInstanceMethod("crash_the_game")]
+@[Anyolite::RenameInstanceMethod("stupid_name", "nice_name")]
+class Enemy
+  
+  def crash_the_game
+  end
+
+  @[Anyolite::Exclude]
+  def delete_everything
+  end
+
+  def stupid_name
+  end
+
+  @[Anyolite::Rename("polite_name")]
+  def vulgar_name
+  end
+end
+```
+It can also be done with constants (using `Anyolite::RenameConstant` and `Anyolite::ExcludeConstant` on the class) and operator functions in the same way.
 
 ### Dealing with overloaded functions
 
