@@ -169,7 +169,9 @@ end
 ```
 as an example. The annotation will prevent the `width` and `height` arguments from being keyword arguments, but still wrap the `name` argument as a keyword.
 
-Finally, it is also possible to add the keyword behavior as default to operator methods, using the `Anyolite::ForceKeywordArg` annotations.
+If you want to remove keyword methods for a whole class or module, annotate it with `Anyolite::NoKeywordArgs`.
+
+Finally, it is also possible to add the keyword behavior as default (for operator methods or if you used the `Anyolite::NoKeywordArgs` annotation on the class or module), using the `Anyolite::ForceKeywordArg` annotations.
 
 ### Renaming and exclusions
 
@@ -233,3 +235,5 @@ end
 This is completely valid, since both union types are actually valid argument types, and Anyolite is only referring to the method name instead of the actual method. As long as all possibilities of the final annotation argument are covered by functions, overloading can be simulated in that way (otherwise you will most likely encounter an error).
 
 ### Handling illegal return types
+
+Some functions might return a type not allowed in Anyolite. If you are not able to modify the function accordingly, Anyolite provides the `Anyolite::ReturnNil`, `Anyolite::ReturnNilInstanceMethod` and `Anyolite::ReturnNilClassMethod` annotations (similar to the annotations in the sections above), which will change the return type of the respective function to a simple `nil`.
