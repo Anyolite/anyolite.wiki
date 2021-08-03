@@ -196,8 +196,40 @@ end
 ```
 It can also be done with constants (using `Anyolite::RenameConstant` and `Anyolite::ExcludeConstant` on the class) and operator functions in the same way.
 
-If you want to rename a class or module, the annotations `Anyolite::RenameClass` and `Anyolite::RenameModule` can be used similarly to `Anyolite::RenameConstant`, while `Anyolite::ExcludeConstant` works on classed and modules per default.
+If you want to rename a class or module, the annotations `Anyolite::RenameClass` and `Anyolite::RenameModule` can be used similarly to `Anyolite::RenameConstant`, while `Anyolite::ExcludeConstant` works on classes and modules per default.
 
 ### Dealing with overloaded functions
+
+Another typical Crystal feature is the ability to overload functions with different argument types. This is not directly possible in Ruby, but there are some things you can do to mimic this behavior.
+
+If you wrap multiple overloads of a function, only one of them (depending on their appearance in the code) will be selected (and a warning will show), so you need to specify one single function.
+
+For example, you can do the following:
+```crystal
+class Spellbook
+  @[Anyolite::Specialize]
+  def get_spell(page : UInt32, row : UInt32)
+    # ...
+  end
+
+  def get_spell(name : String)
+    # ...
+  end
+end
+```
+This will exclude the second method (and all others with that name) from wrapping. You can once again also use `Anyolite::SpecializeInstanceMethod` for the specialization, in which case you need to provide the function name and a list of its arguments as arguments. If the argument list of a function should be empty, just use `nil` instead of a list of arguments.
+
+In the case of sufficiently similar functions, you can also cheat a bit:
+```crystal
+@[Anyolite::SpecializeInstanceMethod("display", [content : Int32], [content : Int32 | String])
+class Textboard
+  def display(content : Int32)
+  end
+
+  def display(content : String)
+  end
+end
+```
+This is completely valid, since both union types are actually valid argument types, and Anyolite is only referring to the method name instead of the actual method. As long as all possibilities of the final annotation argument are covered by functions, overloading can be simulated in that way (otherwise you will most likely encounter an error).
 
 ### Handling illegal return types
