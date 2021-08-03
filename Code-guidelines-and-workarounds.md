@@ -105,14 +105,76 @@ The obvious tradeoff here is that an alias needs to be created for each specifie
 
 ## Workarounds
 
+Sometimes it is not possible to follow the guidelines (for example if you want to bind somebody else's library with Anyolite), so some additional work needs to be done in order to provide all necessary information to Anyolite. Some specific cases are covered in the following sections.
+
 ### Argument specification
 
+If you wrap a function, Anyolite will use the function definition if there is no other information provided. If the function definition is not sufficent enough, you need to provide the information manually. This is possible using annotations in two ways. Take the following function definition as an example:
+```crystal
+class World
+  def generate(width, height, name)
+    # Generation routines...
+  end
+end
+```
+To wrap this method, you can either annotate the `generate` method itself or the `World` class:
+```crystal
+# Instance method annotation
+class World
+  @[Anyolite::Specialize([width, height, name], [width : UInt32, height : UInt32, name : String])
+  def generate(width, height, name)
+    # Generation routines...
+  end
+end
+
+# Class annotation
+@[Anyolite::SpecializeInstanceMethod("generate", [width, height, name], [width : UInt32, height : UInt32, name : String])
+class World
+  def generate(width, height, name)
+    # Generation routines...
+  end
+end
+```
+If you are unable to annotate the function directly, the class annotation is a good alternative (at the cost of slightly longer code), which does exactly the same as the method annotation. A analogous annotation is also available for class methods (see the [Anyolite documentation ](https://anyolite.github.io/anyolite/Anyolite.html) for a full list of annotations).
+
+It is also possible to change argument types (like from a union to a single type) or specify default argument using these annotations. The latter scenario is relevant if you want to add full paths to argument types and default arguments, for example.
+
 ### Non-keyword arguments
+
+Currently, Anyolite does generate keyword methods in most cases (except for function names ending with a symbol, to make operators less complicated). Since these keywords need to be specified explicitly in the Ruby code, this might be unwanted behavior.
+
+Anyolite provides simple annotations to prevent keyword usage:
+```crystal
+# Instance method annotation
+class World
+  @[Anyolite::WrapWithoutKeywords]
+  def generate(width : UInt32, height : UInt32, name : String)
+    # Generation routines...
+  end
+end
+
+# Class annotation
+@[Anyolite::WrapWithoutKeywordsInstanceMethod("generate")]
+class World
+  def generate(width : UInt32, height : UInt32, name : String)
+    # Generation routines...
+  end
+end
+```
+It is also possible to give an additional integer argument to the annotations, in which case it specifies the number of arguments which are not wrapped as keyword arguments. For example, take the function
+```crystal
+@[Anyolite::WrapWithoutKeywords(2)]
+def generate(width : UInt32, height : UInt32, name : String = "default")
+end
+```
+as an example. The annotation will prevent the `width` and `height` arguments from being keyword arguments, but still wrap the `name` argument as a keyword.
+
+Finally, it is also possible to add the keyword behavior as default to operator methods, using the `Anyolite::ForceKeywordArg` annotations.
 
 ### Exclusions
 
 ### Renaming
 
-### Simulating overloading
+### Dealing with overloaded functions
 
 ### Handling illegal return types
