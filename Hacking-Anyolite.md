@@ -10,10 +10,11 @@ If you are still not entirely happy with the scope of Anyolite, feel encouraged 
 * `RbArgCache.cr` - A singleton module for temporarily storing block arguments.
 * `RbCast.cr` - Collection of methods for casting values between Ruby and Crystal.
 * `RbClass.cr` - A wrapper for Ruby classes.
-* `RbClassCache.cr` - A wrapper for Ruby classes.
-* `RbInternal.cr` - A wrapper for Ruby classes.
-* `RbInterpreter.cr` - A wrapper for Ruby classes.
-* `RbModule.cr` - A wrapper for Ruby classes.
-* `RbModule.cr` - A wrapper for Ruby classes.
+* `RbClassCache.cr` - Cache for wrapped classes and modules.
+* `RbInternal.cr` - Loads implementation-dependent Ruby API methods.
+* `RbInterpreter.cr` - A wrapper for the Ruby interpreter.
+* `RbModule.cr` - A wrapper for Ruby modules.
+* `RbRefTable.cr` - The reference table for the current interpreter and Crystal objects passed to Ruby.
+* `RbTypeCache.cr` - Container of internal Ruby data structures and destructors.
 
 ## Structure
