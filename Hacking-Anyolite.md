@@ -1,4 +1,4 @@
-If you are still not entirely happy with the scope of Anyolite, feel encouraged to add your own features to it. This page will give some details on the code structure and guidelines for the Anyolite code.
+If you are still not entirely happy with the scope of Anyolite, feel encouraged to add your own features to it. This page will give some details on the code structure and some other information about the Anyolite code.
 
 ## Source files
 
@@ -79,5 +79,3 @@ passed to Ruby.
 * [test.cr](https://github.com/Anyolite/anyolite/blob/main/test.cr) - Test file (obviously).
 
 * [utility/mruby_build_config.rb](https://github.com/Anyolite/anyolite/blob/main/utility/mruby_build_config.rb) - Configuration file for mruby.
-
-## Structure
