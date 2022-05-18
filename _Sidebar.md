@@ -7,7 +7,6 @@ Beginner topics:
 Advanced topics:
 
 * [Handling references to Ruby values](https://github.com/Anyolite/anyolite/wiki/Handling-references-to-Ruby-values)
-* [Accessing Ruby variables](https://github.com/Anyolite/anyolite/wiki/Accessing-Ruby-variables)
 * [Passing block arguments](https://github.com/Anyolite/anyolite/wiki/Passing-block-arguments)
 * [Generation and handling of bytecode](https://github.com/Anyolite/anyolite/wiki/Generation-and-handling-of-bytecode)
 
