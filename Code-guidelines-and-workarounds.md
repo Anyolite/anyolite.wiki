@@ -13,7 +13,7 @@ Anyolite does not support every Crystal time as a return value or argument value
 * `Class` and `Module`
 
 Other types are possible to use, but do not have their full functionality:
-* `Pointer` (passed as weak references without type checks)
+* `Pointer` (passed using special containers, but not advised)
 * `Array` (passed as copy)
 * `Hash` (passed as copy)
 * `String` (passed as copy)
