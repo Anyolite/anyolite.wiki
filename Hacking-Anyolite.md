@@ -10,7 +10,7 @@ If you are still not entirely happy with the scope of Anyolite, feel encouraged 
 * `src/BytecodeCompiler.cr` - A simple script-like file to compile Ruby files into bytecode files.
 * `src/BytecodeGetter.cr` - A simple script-like file to compile Ruby files into bytecode arrays.
 * `src/Macro.cr` - A file in which all macro files are required.
-* `src/Main.cr` - The `Anyolite` module including all annotations and the most important classes and methods for regular use.
+* `src/Main.cr` - The `Anyolite` module including most methods for regular use.
 * `src/Preloader.cr` - Bytecode routines and macros.
 * `src/RbArgCache.cr` - A singleton module for temporarily storing block arguments.
 * `src/RbCast.cr` - Collection of methods for casting values between Ruby and Crystal.
