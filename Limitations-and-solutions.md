@@ -32,6 +32,8 @@ The following sections will differentiate between hard limitations and soft limi
 
 * Symbols are not compatible between Crystal and Ruby due to their fundamental differences. However, Ruby Symbols passed as arguments will be converted into Crystal Strings and Crystal Symbols will be converted into Ruby Symbols.
 
+* Structs are automatically wrapped using a dedicated wrapper class. They are technically immutable due to the way the work in Crystal, but it is possible to replace the content of directly wrapped structs with another structs using their instance methods. If a struct is the attribute of another wrapped class, this approach does not work and the struct needs to be duplicated, modified and then reassigned.
+
 * Arrays, Hashes and Strings passed from Crystal to Ruby (or vice versa) are immutable objects. Changing this directly would require modifications of the Ruby implementation, but Crystal container classes can be used as a workaround.
 
 * Pointers as arguments are possible, but not recommended. Technically, they *should* be tracked by the Crystal Garbage Collector, but they are not tested extensively and can still be abused potentially. Writing a dedicated wrapper class is the safer way here.
