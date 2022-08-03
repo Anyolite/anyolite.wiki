@@ -26,9 +26,11 @@ Safe types with full functionality are:
 * `Float` and subtypes
 * `Bool`
 * `Nil`
-* User-defined instances of wrapped structs and enums
+* User-defined instances of wrapped structs and enums (*)
 * User-defined instances of wrapped classes
 * Unions of supported types
+
+(*) Note that structs can only be modified directly if they are wrapped directly, but not if they are attributes of other classes or structs. In the latter case, the struct attribute needs to be copied, modified and then reassigned in order to be actually modified.
 
 ### Function arguments
 
