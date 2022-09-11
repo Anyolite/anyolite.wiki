@@ -45,3 +45,5 @@ The following sections will differentiate between hard limitations and soft limi
 * Only one function with a specific name can be wrapped, since Ruby technically has no overloading. Specializing the function argument as a Union and avoiding illegal calls (which will be tested at compilation) can however mimic overloading.
 
 * Private constants will trigger errors if wrapped. They need to be excluded manually from their classes and modules using `Anyolite::ExcludeConstant`.
+
+* There are some problems with Crystal libraries injecting Anyolite-incompatible methods into classes with many descendants like `Object`. A prominent example is the `colorize` library. A possible solution (to avoid excluding `colorize` for each single class separately by hand) is to exclude the problematic methods using the annotation `@[Anyolite::ExcludeInstanceMethod("colorize")]` on the modified classes or modules (in the given example this would be `module ObjectExtensions`).
