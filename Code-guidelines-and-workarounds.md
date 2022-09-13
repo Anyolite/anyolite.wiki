@@ -18,6 +18,7 @@ Other types are possible to use, but do not have their full functionality:
 * `Hash` (passed as copy)
 * `String` (passed as copy)
 * `Char` (will be casted to `String` and back)
+* `Regex` (currently only passable in mruby, named `Regexp` there)
 
 Some specific types like `Time` are also not directly supported (yet), but could technically be wrapped. 
 
