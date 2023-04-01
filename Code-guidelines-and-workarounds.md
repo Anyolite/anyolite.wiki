@@ -31,7 +31,7 @@ Safe types with full functionality are:
 * User-defined instances of wrapped classes
 * Unions of supported types
 
-(*) Note that structs can only be modified directly if they are wrapped directly, but not if they are attributes of other classes or structs. In the latter case, the struct attribute needs to be copied, modified and then reassigned in order to be actually modified.
+(*) Note that structs can only be modified directly if they are wrapped directly, but not if they are attributes of other classes or structs. In the latter case, the struct attribute needs to be copied, modified and then reassigned in order to be actually modified. Also note that enums with a base type other than `Int32` require an additional annotation, see below.
 
 ### Function arguments
 
@@ -175,6 +175,24 @@ as an example. The annotation will prevent the `width` and `height` arguments fr
 If you want to remove keyword methods for a whole class or module, annotate it with `Anyolite::NoKeywordArgs`.
 
 Finally, it is also possible to add the keyword behavior as default (for operator methods or if you used the `Anyolite::NoKeywordArgs` annotation on the class or module), using the `Anyolite::ForceKeywordArg` annotations.
+
+### Use keywords only for optional arguments
+
+If you specifically want to follow the guideline of only using keyword arguments for optional arguments, you have two options.
+
+You can either set this property globally (since Anyolite 1.1.0):
+```crystal
+ANYOLITE_INTERNAL_FLAG_USE_GENERAL_OBJECT_FORMAT_CHARS = true
+```
+
+Or you can set this behavior only for a specific class or module:
+```crystal
+@[Anyolite::DefaultOptionalArgsToKeywordArgs]
+class MyClass
+end
+```
+
+For now, this will only be a custom flag to avoid breaking backward compatibility with older Anyolite versions. **If Anyolite reaches 2.0.0, this will become the default behavior!**
 
 ### Renaming and exclusions
 
