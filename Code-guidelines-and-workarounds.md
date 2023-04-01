@@ -75,6 +75,18 @@ This limitation is due to the fact that Anyolite uses macros for most of its met
 
 It is possible that future versions of Anyolite will do a better job of determining the full path of types and default arguments, but for now, the safest way is to specify the full path, if in doubt.
 
+### Enums
+
+Enums are usually compatible with Anyolite, but require additional assistance if they are not based on `Int32`:
+
+```crystal
+@[Anyolite::SpecifyEnumType(UInt64)]
+enum TestEnum : UInt64
+end
+```
+
+This is necessary, as Anyolite requires the exact integer type, but has no way of obtaining that information during compiletime without the annotation. Note that this does not work with Anyolite 1.0.0 and lower.
+
 ### Generic types
 
 Generic types are possible to bind with Anyolite, but not out of the box. You need to specify each single specified generic type at compiletime. For example:
