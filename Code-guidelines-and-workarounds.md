@@ -31,7 +31,7 @@ Safe types with full functionality are:
 * User-defined instances of wrapped classes
 * Unions of supported types
 
-(*) Note that structs can only be modified directly if they are wrapped directly, but not if they are attributes of other classes or structs. In the latter case, the struct attribute needs to be copied, modified and then reassigned in order to be actually modified. Also note that enums with a base type other than `Int32` require an additional annotation, see below.
+(*) Note that structs can only be modified directly if they are wrapped directly, but not if they are attributes of other classes or structs. In the latter case, the struct attribute needs to be copied, modified and then reassigned in order to be actually modified.
 
 ### Function arguments
 
@@ -74,18 +74,6 @@ end
 This limitation is due to the fact that Anyolite uses macros for most of its methods, so the definition context is not known at the point where the macro function is called. For the argument types, the context and therefore full path can be determined in many cases, but for default arguments, this is not possible anymore (imagine a default argument like `some_func(other_func(2 * weird_constant + 3))`).
 
 It is possible that future versions of Anyolite will do a better job of determining the full path of types and default arguments, but for now, the safest way is to specify the full path, if in doubt.
-
-### Enums
-
-Enums are usually compatible with Anyolite, but require additional assistance if they are not based on `Int32`:
-
-```crystal
-@[Anyolite::SpecifyEnumType(UInt64)]
-enum TestEnum : UInt64
-end
-```
-
-This is necessary, as Anyolite requires the exact integer type, but has no way of obtaining that information during compiletime without the annotation. Note that this does not work with Anyolite 1.0.0 and lower.
 
 ### Generic types
 
