@@ -182,7 +182,7 @@ If you specifically want to follow the guideline of only using keyword arguments
 
 You can either set this property globally (since Anyolite 1.1.0):
 ```crystal
-ANYOLITE_INTERNAL_FLAG_USE_GENERAL_OBJECT_FORMAT_CHARS = true
+ANYOLITE_DEFAULT_OPTIONAL_ARGS_TO_KEYWORD_ARGS = true
 ```
 
 Or you can set this behavior only for a specific class or module:
