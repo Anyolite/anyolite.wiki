@@ -23,6 +23,19 @@ Anyolite::RbInterpreter.create do |rb|
   # Insert code here
 end
 ```
+If you don't want to use a block, you can alternatively use:
+```crystal
+rb = Anyolite::RbInterpreter.new
+
+# You can omit this unless you need regular expressions in mruby
+Anyolite::HelperClasses.load_all(rb)
+
+# Insert code here
+
+rb.close
+```
+Then, the interpreter context will be stored in the `rb` variable, which you can pass around.
+
 At this point, the code will not do anything yet. The interpreter needs something to do. Usually, you want to wrap some modules and classes. For example, you have a module or class named `GameData`, which you want to expose to the interpreter:
 ```crystal
 Anyolite::RbInterpreter.create do |rb|
